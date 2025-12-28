@@ -1,0 +1,19 @@
+{
+  "name": "2dpixelartgenerator",
+  "version": "1.0.0",
+  "description": "2D Pixel Art Generator with noise and pattern generation",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "keywords": ["pixel-art", "generator", "canvas"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "uuid": "^9.0.0"
+  }
+}
+

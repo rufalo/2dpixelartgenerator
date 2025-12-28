@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Pixel Art Generator</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>2D Pixel Art Generator</h1>
+            <button id="save-load-btn" class="header-btn">💾 Save / Load</button>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Sidebar: Generator Settings + Generation Parameters -->
+            <aside class="left-sidebar">
+                <section class="generator-settings-section">
+                    <h2>Canvas Settings</h2>
+                    <div class="form-group">
+                        <label for="canvas-size">Size:</label>
+                        <select id="canvas-size">
+                            <option value="16">16x16</option>
+                            <option value="32">32x32</option>
+                            <option value="64" selected>64x64</option>
+                            <option value="128">128x128</option>
+                            <option value="256">256x256</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="base-noise-section">
+                    <h2>Base Noise</h2>
+                    <div class="form-group">
+                        <label for="base-noise-type">Noise Type:</label>
+                        <select id="base-noise-type">
+                            <option value="value-noise" selected>Value Noise</option>
+                            <option value="white-noise">White Noise</option>
+                            <option value="blue-noise">Blue Noise</option>
+                        </select>
+                    </div>
+                    <div id="base-noise-params">
+                        <!-- Dynamic base noise parameters will be inserted here -->
+                    </div>
+                </section>
+
+                <section class="pattern-layers-section">
+                    <h2>Pattern Layers</h2>
+                    <button class="generator-btn" id="add-pattern-btn">+ Add Pattern</button>
+                    <div id="pattern-layers-list">
+                        <!-- Dynamic pattern layers will be inserted here -->
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Center: Canvas Area -->
+            <main class="canvas-area">
+                <div class="canvas-container">
+                    <canvas id="pixel-canvas"></canvas>
+                </div>
+            </main>
+
+            <!-- Right Sidebar: View Controls + Colors -->
+            <aside class="right-sidebar">
+                <section class="view-controls-section">
+                    <h2>View Controls</h2>
+                    <div class="form-group">
+                        <label for="zoom-level">Zoom:</label>
+                        <input type="range" id="zoom-level" min="1" max="20" value="8">
+                        <span id="zoom-value">8x</span>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="show-grid">
+                            Show Grid
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="preview-mode">Preview Mode:</label>
+                        <select id="preview-mode">
+                            <option value="normal">Normal</option>
+                            <option value="tiled">Tiled 3x3</option>
+                            <option value="mirrored">Mirrored 2x2</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="colors-section">
+                    <h2>Gradient</h2>
+                    
+                    <div class="form-group">
+                        <label for="gradient-mode">Mode:</label>
+                        <select id="gradient-mode">
+                            <option value="grayscale" selected>Grayscale</option>
+                            <option value="horizontal">Horizontal</option>
+                            <option value="vertical">Vertical</option>
+                            <option value="radial">Radial</option>
+                        </select>
+                    </div>
+                    
+                    <div class="gradient-bar-container">
+                        <div id="gradient-bar" class="gradient-bar">
+                            <!-- Gradient stops will be inserted here -->
+                        </div>
+                        <div id="gradient-stops" class="gradient-stops">
+                            <!-- Color stop handles will be inserted here -->
+                        </div>
+                    </div>
+                    
+                    <div id="gradient-stop-editor" class="gradient-stop-editor" style="display: none;">
+                        <div class="form-group">
+                            <label for="stop-color-picker">Color:</label>
+                            <input type="color" id="stop-color-picker">
+                        </div>
+                        <div class="form-group">
+                            <label for="stop-position">Position:</label>
+                            <input type="range" id="stop-position" min="0" max="255" value="128">
+                            <span id="stop-position-value">128</span>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="stop-locked">
+                                🔒 Lock Stop
+                            </label>
+                        </div>
+                        <button class="generator-btn" id="remove-stop-btn">🗑️ Remove Stop</button>
+                    </div>
+                    
+                    <div class="color-action-buttons">
+                        <button class="generator-btn" id="add-stop-btn">➕ Add Color Stop</button>
+                        <button class="generator-btn" id="randomize-gradient-btn">🎲 Randomize Gradient</button>
+                        <button class="generator-btn" id="set-bw-gradient-btn">⚫⚪ Set Black & White</button>
+                    </div>
+                </section>
+            </aside>
+        </div>
+
+    </div>
+
+    <!-- Save/Load Modal -->
+    <div id="save-load-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Save / Load</h2>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="art-name">Name:</label>
+                    <input type="text" id="art-name" placeholder="My Pixel Art">
+                </div>
+                <div class="form-group">
+                    <button id="save-btn" class="action-btn">Save</button>
+                    <button id="load-btn" class="action-btn">Load</button>
+                </div>
+                <div class="form-group">
+                    <label>Saved Art:</label>
+                    <select id="art-list" size="8"></select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/canvas.js"></script>
+    <script src="js/generators.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>
